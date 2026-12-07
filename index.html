@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORLD MONEY FLOW — 世界のお金は、今どこへ向かっているのか？</title>
+<style>
+:root{--bg:#050b18;--panel:#0b1628;--panel2:#0f1e38;--line:#1e3358;--txt:#e8eef8;--mut:#8fa3c0;--green:#00c853;--red:#ff5252;--blue:#40a9ff;--amber:#ffb300}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px}
+header{padding:16px;background:linear-gradient(180deg,#0a1a36,#050b18);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:26px;letter-spacing:.05em}h1 span{color:var(--blue)}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin-top:8px}
+main{max-width:1200px;margin:0 auto;padding:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+h2{font-size:19px;margin:0 0 10px;border-left:4px solid var(--blue);padding-left:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:9px 18px;font-size:16px;cursor:pointer}
+.tabs button.on{background:var(--blue);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cell{border-radius:8px;padding:12px;cursor:pointer;border:1px solid var(--line);min-height:84px}
+.cell b{display:block;font-size:15px}.cell .v{font-size:22px;font-weight:700;margin-top:6px}.cell .p{font-size:12px;color:#dbe6f5;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.pos{color:#4ade80}.neg{color:#ff7b7b}.na{color:var(--mut)}
+.gauge{font-size:52px;font-weight:800}.bar{height:14px;background:#1a2a47;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green))}
+.alert{background:#2a1408;border:1px solid #7a4a00;border-radius:8px;padding:10px;margin:6px 0}
+.err{background:#3a0d12;border:1px solid var(--red);padding:12px;border-radius:8px;display:none}
+.notice{background:#12233f;border:1px dashed var(--blue);border-radius:8px;padding:12px}
+dialog{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;max-width:92vw;width:480px}
+footer{color:var(--mut);font-size:13px;padding:16px;max-width:1200px;margin:0 auto;line-height:1.7}
+svg{max-width:100%;height:auto}.small{font-size:13px;color:var(--mut)}
+button.sort{background:none;border:none;color:var(--blue);cursor:pointer;font-size:15px}
+</style></head><body>
+<header><h1>WORLD <span>MONEY FLOW</span></h1>
+<div class="sub">世界のお金は、今どこへ向かっているのか？ — 価格パフォーマンスで世界の資金動向を俯瞰する（実測ETFフローとは区別）</div>
+<div class="meta"><span>データ基準日時: <b id="genAt">—</b></span><span>最終更新: <b id="genAt2">—</b></span><span>ソース: <b id="src">—</b></span><span>取得状況: <b id="status">読込中…</b></span><span>選択期間: <b id="curPeriod">1ヶ月</b></span></div>
+</header>
+<main>
+<div class="err" id="errBanner"></div>
+<div class="tabs" id="tabs"></div>
+
+<section><h2>AIマーケット総括（ルールベース）</h2><div id="summary"></div><p class="small" id="summaryNote"></p></section>
+
+<section><h2>リスクオン / リスクオフ指数</h2>
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><div><div class="gauge" id="riskScore">—</div><div id="riskLabel"></div></div>
+<div style="flex:1;min-width:240px"><div class="bar"><i id="riskBar" style="width:0%"></i></div><div id="riskDetail" class="small" style="margin-top:10px"></div></div></div>
+<p class="small" id="riskFormula"></p></section>
+
+<section><h2>異変アラート</h2><div id="alerts"></div></section>
+
+<section><h2>資産クラス別ヒートマップ（期間騰落率）</h2><div class="grid" id="assetHeat"></div><p class="small">色は期間騰落率の強弱（濃緑=強い上昇／濃赤=強い下落）。クリックで詳細。価格パフォーマンスであり、実測の資金流入ではありません。</p></section>
+
+<section><h2>地域別パフォーマンス</h2><div style="overflow-x:auto"><table id="regionTable"></table></div></section>
+
+<section><h2>通貨別強弱</h2><div style="overflow-x:auto"><table id="fxTable"></table></div><p class="small">対円は各通貨/米ドルとUSDJPYの組み合わせで算出（README参照）。</p></section>
+
+<section><h2>マネーフロー・マップ（推定）</h2>
+<div class="notice"><b>注意：</b>これは観測された実フローではありません。相対パフォーマンスから推測される方向性（推定）です。異なる資産のETFフローを合算したものではありません。</div>
+<div id="flowMap" style="margin-top:10px"></div></section>
+
+<section><h2>ランキング</h2>
+<h3>資産クラス <button class="sort" data-t="rankAssets">並び替え切替</button></h3><div style="overflow-x:auto"><table id="rankAssets"></table></div>
+<h3>地域 <button class="sort" data-t="rankRegions">並び替え切替</button></h3><div style="overflow-x:auto"><table id="rankRegions"></table></div>
+<h3>通貨（対ドル） <button class="sort" data-t="rankFx">並び替え切替</button></h3><div style="overflow-x:auto"><table id="rankFx"></table></div>
+</section>
+
+<section><h2>ETF実測資金フローについて</h2><div class="notice" id="etfFlow"></div></section>
+<section><h2>リスク指標</h2><div style="overflow-x:auto"><table id="riskTable"></table></div></section>
+</main>
+<footer>計算方法：期間騰落率は 1週間=5営業日、1ヶ月=21営業日、3ヶ月=63営業日、6ヶ月=126営業日、1年=取得全期間の終値比較。相対強さは対象期間の全資産クラス中央値との差。リスクスコアの式は画面内とREADMEに明記した再現可能な計算式を使用。<br>
+免責：本サイトは情報提供のみを目的とし、投資助言ではありません。データはYahoo Financeの非公式APIによる価格データで、遅延・欠損があり得ます。欠損は「—」と表示し、ゼロとして扱いません。投資判断はご自身で行ってください。</footer>
+<dialog id="dlg"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><button onclick="document.getElementById('dlg').close()" style="margin-top:12px;padding:8px 18px">閉じる</button></dialog>
+
+<script>
+let DATA=null, PERIOD='1m', SORTDESC={rankAssets:true,rankRegions:true,rankFx:true};
+const LABELS={'1w':'1週間','1m':'1ヶ月','3m':'3ヶ月','6m':'6ヶ月','1y':'1年'};
+function fmt(v){return (v===null||v===undefined)?'—':(v>0?'+':'')+Number(v).toFixed(2)+'%';}
+function cls(v){return (v===null||v===undefined)?'na':(v>=0?'pos':'neg');}
+function heatColor(v){
+  if(v===null||v===undefined)return '#22314f';
+  if(v>=5)return '#00692e'; if(v>=1)return '#2e7d32'; if(v>-1)return '#37474f'; if(v>-5)return '#8e2f2f'; return '#b71c1c';
+}
+function median(a){const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:null;}
+function render(){
+  if(!DATA)return;
+  document.getElementById('curPeriod').textContent=LABELS[PERIOD];
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===PERIOD));
+  // assets heatmap + relative strength
+  const vals=DATA.assets.map(a=>a.returns_pct?a.returns_pct[PERIOD]:null).filter(v=>v!==null&&v!==undefined);
+  const med=median(vals);
+  document.getElementById('assetHeat').innerHTML=DATA.assets.map((a,i)=>{
+    const v=a.returns_pct?a.returns_pct[PERIOD]:null;
+    const rel=(v!==null&&med!==null)?(v-med):null;
+    return `<div class="cell" style="background:${heatColor(v)}" data-i="${i}"><b>${a.name}</b><span class="p">${a.ticker} / ${a.latest_date||'—'}</span><div class="v">${fmt(v)}</div><span class="p">相対強さ ${rel===null?'—':(rel>0?'+':'')+rel.toFixed(2)+' pt'} / 価格 ${a.latest_price??'—'}</span></div>`;
+  }).join('');
+  document.querySelectorAll('#assetHeat .cell').forEach(c=>c.onclick=()=>{
+    const a=DATA.assets[+c.dataset.i];
+    document.getElementById('dlgTitle').textContent=a.name+' ('+a.ticker+')';
+    document.getElementById('dlgBody').innerHTML='<table>'+Object.keys(LABELS).map(k=>`<tr><td>${LABELS[k]}</td><td class="${cls(a.returns_pct?a.returns_pct[k]:null)}">${fmt(a.returns_pct?a.returns_pct[k]:null)}</td></tr>`).join('')+`</table><p class="small">最新価格: ${a.latest_price??'—'} / 基準日: ${a.latest_date||'—'}<br>これは価格パフォーマンスです。実測ETFフローではありません。</p>`;
+    document.getElementById('dlg').showModal();
+  });
+  // regions
+  const rt=document.getElementById('regionTable');
+  rt.innerHTML='<tr><th>地域</th><th>指数/ETF</th><th>騰落率</th><th>最新価格</th><th>基準日</th><th>注記</th></tr>'+DATA.regions.map(r=>`<tr><td>${r.name}</td><td>${r.ticker}</td><td class="${cls(r.returns_pct?r.returns_pct[PERIOD]:null)}">${fmt(r.returns_pct?r.returns_pct[PERIOD]:null)}</td><td>${r.latest_price??'—'}</td><td>${r.latest_date||'—'}</td><td class="small">${r.note||''}</td></tr>`).join('');
+  // fx
+  const ft=document.getElementById('fxTable');
+  ft.innerHTML='<tr><th>通貨</th><th>対ドル</th><th>対円</th><th>最新レート</th><th>基準日</th></tr>'+DATA.currencies.map(c=>`<tr><td>${c.name} (${c.code})</td><td class="${cls(c.vs_usd_pct?c.vs_usd_pct[PERIOD]:null)}">${fmt(c.vs_usd_pct?c.vs_usd_pct[PERIOD]:null)}</td><td class="${cls(c.vs_jpy_pct?c.vs_jpy_pct[PERIOD]:null)}">${c.code==='JPY'?'—（基準）':fmt(c.vs_jpy_pct?c.vs_jpy_pct[PERIOD]:null)}</td><td>${c.latest_price??'—'}</td><td>${c.latest_date||'—'}</td></tr>`).join('');
+  renderRank('rankAssets',DATA.assets.map(a=>({name:a.name+' ('+a.ticker+')',v:a.returns_pct?a.returns_pct[PERIOD]:null})));
+  renderRank('rankRegions',DATA.regions.map(a=>({name:a.name+' ('+a.ticker+')',v:a.returns_pct?a.returns_pct[PERIOD]:null})));
+  renderRank('rankFx',DATA.currencies.map(a=>({name:a.name+' ('+a.code+')',v:a.vs_usd_pct?a.vs_usd_pct[PERIOD]:null})));
+  renderFlow();
+}
+function renderRank(id,rows){
+  const desc=SORTDESC[id];
+  rows=[...rows].sort((a,b)=>{if(a.v===null)return 1;if(b.v===null)return -1;return desc?b.v-a.v:a.v-b.v;});
+  document.getElementById(id).innerHTML='<tr><th>順位</th><th>名称</th><th>騰落率（'+LABELS[PERIOD]+'）</th></tr>'+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td class="${cls(r.v)}">${fmt(r.v)}</td></tr>`).join('');
+}
+function renderFlow(){
+  // Sankey-like SVG: weakest 3 (left) -> strongest 3 (right), labelled as estimated direction
+  const items=DATA.assets.filter(a=>a.returns_pct&&a.returns_pct[PERIOD]!==null&&a.returns_pct[PERIOD]!==undefined).sort((a,b)=>a.returns_pct[PERIOD]-b.returns_pct[PERIOD]);
+  const weak=items.slice(0,3), strong=items.slice(-3).reverse();
+  let paths='',y1=30,y2=30;
+  const rows=[];
+  weak.forEach((w,i)=>{strong.forEach((s,j)=>{rows.push([w,s]);});});
+  let svg='<svg viewBox="0 0 700 260" role="img" aria-label="推定マネーフロー図">';
+  weak.forEach((w,i)=>{const y=30+i*80;svg+=`<rect x="10" y="${y-18}" width="180" height="36" rx="6" fill="#8e2f2f"/><text x="20" y="${y+5}" fill="#fff" font-size="14">${w.name} ${fmt(w.returns_pct[PERIOD])}</text>`;});
+  strong.forEach((s,i)=>{const y=30+i*80;svg+=`<rect x="510" y="${y-18}" width="180" height="36" rx="6" fill="#00692e"/><text x="520" y="${y+5}" fill="#fff" font-size="14">${s.name} ${fmt(s.returns_pct[PERIOD])}</text>`;});
+  weak.forEach((w,i)=>{strong.forEach((s,j)=>{const yA=30+i*80,yB=30+j*80;svg+=`<path d="M190 ${yA} C 350 ${yA}, 350 ${yB}, 510 ${yB}" stroke="#40a9ff" stroke-opacity="0.25" stroke-width="7" fill="none"/>`;});});
+  svg+='<text x="350" y="250" fill="#8fa3c0" font-size="13" text-anchor="middle">相対的に弱い資産 → 相対的に強い資産（価格面からの推定方向）</text></svg>';
+  document.getElementById('flowMap').innerHTML=svg;
+}
+document.getElementById('tabs').innerHTML=Object.keys(LABELS).map(k=>`<button data-p="${k}">${LABELS[k]}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{PERIOD=b.dataset.p;render();});
+document.querySelectorAll('button.sort').forEach(b=>b.onclick=()=>{SORTDESC[b.dataset.t]=!SORTDESC[b.dataset.t];render();});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json HTTP '+r.status);return r.json();}).then(d=>{
+  DATA=d;
+  document.getElementById('genAt').textContent=d.generated_at||'—';
+  document.getElementById('genAt2').textContent=d.generated_at||'—';
+  document.getElementById('src').textContent=d.source||'—';
+  const errs=Object.keys(d.errors||{});
+  document.getElementById('status').textContent=errs.length?`一部取得失敗 (${errs.length}件: ${errs.join(', ')})`:'正常（全系列取得）';
+  if(errs.length){const e=document.getElementById('errBanner');e.style.display='block';e.textContent='一部データを取得できませんでした。欠損項目は「—」と表示しています。失敗: '+errs.join(', ');}
+  // staleness: warn if >3 days old
+  if(d.generated_at && (Date.now()-new Date(d.generated_at).getTime())>3*864e5){const e=document.getElementById('errBanner');e.style.display='block';e.textContent+=' データが3日以上前のものです。最新データとして扱わないでください。';}
+  document.getElementById('summary').innerHTML=(d.summary?d.summary.sections.map(s=>`<h3>${s.title}</h3><p>${s.text}</p>`).join(''):'—');
+  document.getElementById('summaryNote').textContent=d.summary?d.summary.note:'';
+  const rs=d.risk_score||{};
+  document.getElementById('riskScore').textContent=(rs.score===null||rs.score===undefined)?'—':rs.score;
+  document.getElementById('riskLabel').textContent=rs.label||'';
+  document.getElementById('riskBar').style.width=((rs.score||0))+'%';
+  document.getElementById('riskFormula').textContent=rs.formula||'';
+  document.getElementById('riskDetail').innerHTML=(rs.components||[]).map(c=>`${c.name}: <b>${c.score}</b>（重み${Math.round(c.weight*100)}%、${c.detail}）`).join('<br>');
+  document.getElementById('alerts').innerHTML=(d.alerts&&d.alerts.length)?d.alerts.map(a=>`<div class="alert"><b>${a.type}</b> — ${a.target}<br>${a.detail}</div>`).join(''):'<p>現在、検知された異変はありません。</p>';
+  document.getElementById('etfFlow').textContent=d.etf_flow?d.etf_flow.message:'実測ETFフローは未接続です。';
+  const ri=d.risk_indicators||{};
+  document.getElementById('riskTable').innerHTML='<tr><th>指標</th><th>最新値</th><th>基準日</th><th>1ヶ月</th></tr>'+Object.values(ri).map(x=>`<tr><td>${x.name} (${x.ticker})</td><td>${x.latest_price??'—'}</td><td>${x.latest_date||'—'}</td><td class="${cls(x.returns_pct?x.returns_pct['1m']:null)}">${fmt(x.returns_pct?x.returns_pct['1m']:null)}</td></tr>`).join('');
+  render();
+}).catch(e=>{const b=document.getElementById('errBanner');b.style.display='block';b.textContent='データの読み込みに失敗しました: '+e.message+'。data.json が生成されているか確認してください。';document.getElementById('status').textContent='取得失敗';});
+</script>
+</body></html>
