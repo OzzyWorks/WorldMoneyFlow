@@ -1,6 +1,6 @@
 {
   "service": "WORLD MONEY FLOW",
-  "generated_at": "2026-12-08T08:38:39.784598+09:00",
+  "generated_at": "2026-12-08T16:20:22.453493+09:00",
   "source": "Yahoo Finance chart API (unofficial, query1.finance.yahoo.com/v8/finance/chart)",
   "source_note": "価格データのみ。実測ETF資金フローは含まれません。",
   "periods": [
