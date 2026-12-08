@@ -1,8 +1,10 @@
 {
   "service": "WORLD MONEY FLOW",
-  "generated_at": "2026-12-08T16:20:22.453493+09:00",
+  "generated_at": "2026-12-08T17:19:15.253495+09:00",
   "source": "Yahoo Finance chart API (unofficial, query1.finance.yahoo.com/v8/finance/chart)",
   "source_note": "価格データのみ。実測ETF資金フローは含まれません。",
+  "fallback_tickers": [],
+  "previous_generated_at": null,
   "periods": [
     "1w",
     "1m",
@@ -22,97 +24,277 @@
       "key": "world_equity",
       "name": "世界株式",
       "ticker": "VT",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 149.58,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.89,
+        "1m": -1.19,
+        "3m": -7.05,
+        "6m": -3.17,
+        "1y": 5.99
+      },
+      "volatility_daily_pct": {
+        "1w": 0.842,
+        "1m": 1.65,
+        "3m": 1.23,
+        "6m": 1.059,
+        "1y": 1.01
+      },
+      "daily_return_std_pct": 1.01
     },
     {
       "key": "us_equity",
       "name": "米国株式",
       "ticker": "SPY",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 721.14,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -1.61,
+        "1m": -1.62,
+        "3m": -5.85,
+        "6m": -2.45,
+        "1y": 5.49
+      },
+      "volatility_daily_pct": {
+        "1w": 0.916,
+        "1m": 1.718,
+        "3m": 1.264,
+        "6m": 1.059,
+        "1y": 0.954
+      },
+      "daily_return_std_pct": 0.954
     },
     {
       "key": "jp_equity",
       "name": "日本株式",
       "ticker": "EWJ",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 89.51,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.47,
+        "1m": 1.42,
+        "3m": -8.63,
+        "6m": -2.65,
+        "1y": 7.6
+      },
+      "volatility_daily_pct": {
+        "1w": 1.129,
+        "1m": 1.897,
+        "3m": 1.542,
+        "6m": 1.481,
+        "1y": 1.466
+      },
+      "daily_return_std_pct": 1.466
     },
     {
       "key": "eu_equity",
       "name": "欧州株式",
       "ticker": "VGK",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 86.86,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": 1.64,
+        "1m": -1.76,
+        "3m": -4.75,
+        "6m": -0.75,
+        "1y": 6.15
+      },
+      "volatility_daily_pct": {
+        "1w": 0.529,
+        "1m": 1.271,
+        "3m": 1.072,
+        "6m": 0.97,
+        "1y": 1.076
+      },
+      "daily_return_std_pct": 1.076
     },
     {
       "key": "em_equity",
       "name": "新興国株式",
       "ticker": "EEM",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 58.03,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -2.89,
+        "1m": -0.03,
+        "3m": -15.69,
+        "6m": -11.74,
+        "1y": 6.24
+      },
+      "volatility_daily_pct": {
+        "1w": 1.587,
+        "1m": 2.762,
+        "3m": 2.039,
+        "6m": 1.926,
+        "1y": 1.817
+      },
+      "daily_return_std_pct": 1.817
     },
     {
       "key": "gov_bond",
       "name": "国債",
       "ticker": "IEF",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 90.97,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.72,
+        "1m": -1.09,
+        "3m": -1.29,
+        "6m": -2.73,
+        "1y": -5.51
+      },
+      "volatility_daily_pct": {
+        "1w": 0.649,
+        "1m": 0.48,
+        "3m": 0.429,
+        "6m": 0.375,
+        "1y": 0.347
+      },
+      "daily_return_std_pct": 0.347
     },
     {
       "key": "corp_bond",
       "name": "社債",
       "ticker": "LQD",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 103.21,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.73,
+        "1m": -1.39,
+        "3m": -2.15,
+        "6m": -4.49,
+        "1y": -6.71
+      },
+      "volatility_daily_pct": {
+        "1w": 0.532,
+        "1m": 0.417,
+        "3m": 0.425,
+        "6m": 0.388,
+        "1y": 0.376
+      },
+      "daily_return_std_pct": 0.376
     },
     {
       "key": "cash",
       "name": "現金・短期金融商品",
       "ticker": "SHY",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 81.25,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.34,
+        "1m": -0.51,
+        "3m": -0.5,
+        "6m": -0.79,
+        "1y": -1.81
+      },
+      "volatility_daily_pct": {
+        "1w": 0.249,
+        "1m": 0.165,
+        "3m": 0.135,
+        "6m": 0.124,
+        "1y": 0.118
+      },
+      "daily_return_std_pct": 0.118
     },
     {
       "key": "gold",
       "name": "ゴールド",
       "ticker": "GLD",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 346.38,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": 4.28,
+        "1m": -7.75,
+        "3m": -13.34,
+        "6m": -12.81,
+        "1y": -10.13
+      },
+      "volatility_daily_pct": {
+        "1w": 1.123,
+        "1m": 1.926,
+        "3m": 1.606,
+        "6m": 1.652,
+        "1y": 1.877
+      },
+      "daily_return_std_pct": 1.877
     },
     {
       "key": "reit",
       "name": "REIT",
       "ticker": "VNQ",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 96.25,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": 1.16,
+        "1m": 0.02,
+        "3m": 0.33,
+        "6m": 0.82,
+        "1y": 7.92
+      },
+      "volatility_daily_pct": {
+        "1w": 0.54,
+        "1m": 0.906,
+        "3m": 1.025,
+        "6m": 0.976,
+        "1y": 0.92
+      },
+      "daily_return_std_pct": 0.92
     },
     {
       "key": "oil_commodity",
       "name": "原油・コモディティ",
       "ticker": "USO",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 135.47,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -1.45,
+        "1m": -8.6,
+        "3m": -7.23,
+        "6m": 0.24,
+        "1y": 92.18
+      },
+      "volatility_daily_pct": {
+        "1w": 3.183,
+        "1m": 2.513,
+        "3m": 2.747,
+        "6m": 3.022,
+        "1y": 3.259
+      },
+      "daily_return_std_pct": 3.259
     },
     {
       "key": "crypto",
       "name": "暗号資産",
       "ticker": "BTC-USD",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 47682.6289,
+      "latest_date": "2026-12-08",
+      "points": 366,
+      "returns_pct": {
+        "1w": -9.63,
+        "1m": -26.52,
+        "3m": -44.27,
+        "6m": -25.56,
+        "1y": -47.39
+      },
+      "volatility_daily_pct": {
+        "1w": 8.304,
+        "1m": 4.564,
+        "3m": 3.11,
+        "6m": 2.767,
+        "1y": 2.507
+      },
+      "daily_return_std_pct": 2.507
     }
   ],
   "regions": [
@@ -121,90 +303,240 @@
       "name": "米国",
       "ticker": "^GSPC",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 7222.54,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -1.66,
+        "1m": -1.78,
+        "3m": -5.88,
+        "6m": -2.47,
+        "1y": 5.49
+      },
+      "volatility_daily_pct": {
+        "1w": 0.911,
+        "1m": 1.728,
+        "3m": 1.266,
+        "6m": 1.054,
+        "1y": 0.955
+      },
+      "daily_return_std_pct": 0.955
     },
     {
       "key": "jp",
       "name": "日本",
       "ticker": "^N225",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 60012.3281,
+      "latest_date": "2026-12-08",
+      "points": 243,
+      "returns_pct": {
+        "1w": -0.57,
+        "1m": 4.49,
+        "3m": -6.71,
+        "6m": -12.27,
+        "1y": 18.64
+      },
+      "volatility_daily_pct": {
+        "1w": 1.641,
+        "1m": 2.162,
+        "3m": 1.922,
+        "6m": 2.003,
+        "1y": 1.923
+      },
+      "daily_return_std_pct": 1.923
     },
     {
       "key": "cn",
       "name": "中国",
-      "ticker": "FXI",
-      "note": "上海総合指数。取得失敗時はFXIで代替 / 000001.SS取得失敗のためFXIで代替",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "ticker": "000001.SS",
+      "note": "上海総合指数。取得失敗時はFXIで代替",
+      "latest_price": 3639.5947,
+      "latest_date": "2026-12-08",
+      "points": 243,
+      "returns_pct": {
+        "1w": -0.37,
+        "1m": -0.58,
+        "3m": -7.66,
+        "6m": -10.31,
+        "1y": -7.25
+      },
+      "volatility_daily_pct": {
+        "1w": 0.88,
+        "1m": 1.198,
+        "3m": 0.966,
+        "6m": 1.041,
+        "1y": 0.965
+      },
+      "daily_return_std_pct": 0.965
     },
     {
       "key": "eu",
       "name": "欧州",
       "ticker": "^STOXX50E",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 6228.4902,
+      "latest_date": "2026-12-08",
+      "points": 251,
+      "returns_pct": {
+        "1w": 1.48,
+        "1m": -0.98,
+        "3m": -0.65,
+        "6m": -0.02,
+        "1y": 8.78
+      },
+      "volatility_daily_pct": {
+        "1w": 0.627,
+        "1m": 1.295,
+        "3m": 1.058,
+        "6m": 0.915,
+        "1y": 1.036
+      },
+      "daily_return_std_pct": 1.036
     },
     {
       "key": "in",
       "name": "インド",
       "ticker": "^NSEI",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 25993.1992,
+      "latest_date": "2026-12-08",
+      "points": 246,
+      "returns_pct": {
+        "1w": 0.39,
+        "1m": 5.94,
+        "3m": 8.88,
+        "6m": 11.24,
+        "1y": 0.13
+      },
+      "volatility_daily_pct": {
+        "1w": 0.629,
+        "1m": 1.042,
+        "3m": 0.984,
+        "6m": 0.839,
+        "1y": 0.936
+      },
+      "daily_return_std_pct": 0.936
     },
     {
       "key": "kr",
       "name": "韓国",
       "ticker": "^KS11",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 5328.4102,
+      "latest_date": "2026-12-08",
+      "points": 245,
+      "returns_pct": {
+        "1w": 0.83,
+        "1m": 6.17,
+        "3m": -20.32,
+        "6m": -34.71,
+        "1y": 28.25
+      },
+      "volatility_daily_pct": {
+        "1w": 3.184,
+        "1m": 3.648,
+        "3m": 3.198,
+        "6m": 4.108,
+        "1y": 3.689
+      },
+      "daily_return_std_pct": 3.689
     },
     {
       "key": "tw",
       "name": "台湾",
       "ticker": "^TWII",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 38886.2812,
+      "latest_date": "2026-12-07",
+      "points": 241,
+      "returns_pct": {
+        "1w": -5.43,
+        "1m": -2.05,
+        "3m": -15.77,
+        "6m": -16.3,
+        "1y": 37.39
+      },
+      "volatility_daily_pct": {
+        "1w": 2.815,
+        "1m": 4.039,
+        "3m": 2.628,
+        "6m": 2.417,
+        "1y": 2.106
+      },
+      "daily_return_std_pct": 2.106
     },
     {
       "key": "sea",
       "name": "東南アジア",
-      "ticker": "EWM",
-      "note": "Global X FTSE Southeast Asia ETFによる近似 / ASEA取得失敗のためEWM(マレーシア)で代替",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "ticker": "ASEA",
+      "note": "Global X FTSE Southeast Asia ETFによる近似",
+      "latest_price": 18.78,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -1.16,
+        "1m": -2.8,
+        "3m": -14.64,
+        "6m": -3.49,
+        "1y": 3.76
+      },
+      "volatility_daily_pct": {
+        "1w": 0.591,
+        "1m": 1.071,
+        "3m": 0.944,
+        "6m": 0.894,
+        "1y": 0.967
+      },
+      "daily_return_std_pct": 0.967
     },
     {
       "key": "latam",
       "name": "中南米",
       "ticker": "ILF",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 30.36,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -4.38,
+        "1m": -4.77,
+        "3m": -16.87,
+        "6m": -7.41,
+        "1y": -1.11
+      },
+      "volatility_daily_pct": {
+        "1w": 0.673,
+        "1m": 2.067,
+        "3m": 2.295,
+        "6m": 1.858,
+        "1y": 1.756
+      },
+      "daily_return_std_pct": 1.756
     },
     {
       "key": "em_other",
       "name": "その他新興国",
       "ticker": "EEM",
       "note": "",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 58.03,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -2.89,
+        "1m": -0.03,
+        "3m": -15.69,
+        "6m": -11.74,
+        "1y": 6.24
+      },
+      "volatility_daily_pct": {
+        "1w": 1.587,
+        "1m": 2.762,
+        "3m": 2.039,
+        "6m": 1.926,
+        "1y": 1.817
+      },
+      "daily_return_std_pct": 1.817
     }
   ],
   "currencies": [
@@ -212,108 +544,388 @@
       "code": "EUR",
       "name": "ユーロ",
       "ticker": "EURUSD=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 1.087,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": -0.12,
+        "1m": -2.49,
+        "3m": -6.57,
+        "6m": -6.32,
+        "1y": -6.62
+      },
+      "volatility_daily_pct": {
+        "1w": 0.296,
+        "1m": 0.347,
+        "3m": 0.298,
+        "6m": 0.298,
+        "1y": 0.351
+      },
+      "daily_return_std_pct": 0.351,
+      "vs_usd_pct": {
+        "1w": -0.12,
+        "1m": -2.49,
+        "3m": -6.57,
+        "6m": -6.32,
+        "1y": -6.62
+      },
+      "vs_jpy_pct": {
+        "1w": 0.44,
+        "1m": -1.12,
+        "3m": -2.36,
+        "6m": -6.0,
+        "1y": -3.52
+      }
     },
     {
       "code": "GBP",
       "name": "英ポンド",
       "ticker": "GBPUSD=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 1.2997,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": -0.34,
+        "1m": -2.72,
+        "3m": -4.09,
+        "6m": -3.36,
+        "1y": -2.46
+      },
+      "volatility_daily_pct": {
+        "1w": 0.226,
+        "1m": 0.345,
+        "3m": 0.327,
+        "6m": 0.338,
+        "1y": 0.397
+      },
+      "daily_return_std_pct": 0.397,
+      "vs_usd_pct": {
+        "1w": -0.34,
+        "1m": -2.72,
+        "3m": -4.09,
+        "6m": -3.36,
+        "1y": -2.46
+      },
+      "vs_jpy_pct": {
+        "1w": 0.22,
+        "1m": -1.36,
+        "3m": 0.24,
+        "6m": -3.03,
+        "1y": 0.78
+      }
     },
     {
       "code": "AUD",
       "name": "豪ドル",
       "ticker": "AUDUSD=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 0.6581,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": -0.5,
+        "1m": -4.19,
+        "3m": -8.87,
+        "6m": -6.99,
+        "1y": -0.82
+      },
+      "volatility_daily_pct": {
+        "1w": 0.289,
+        "1m": 0.381,
+        "3m": 0.422,
+        "6m": 0.407,
+        "1y": 0.533
+      },
+      "daily_return_std_pct": 0.533,
+      "vs_usd_pct": {
+        "1w": -0.5,
+        "1m": -4.19,
+        "3m": -8.87,
+        "6m": -6.99,
+        "1y": -0.82
+      },
+      "vs_jpy_pct": {
+        "1w": 0.06,
+        "1m": -2.85,
+        "3m": -4.76,
+        "6m": -6.67,
+        "1y": 2.47
+      }
     },
     {
       "code": "CHF",
       "name": "スイスフラン",
       "ticker": "CHF=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 0.8535,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": 1.43,
+        "1m": 4.14,
+        "3m": 5.36,
+        "6m": 7.5,
+        "1y": 6.04
+      },
+      "volatility_daily_pct": {
+        "1w": 0.298,
+        "1m": 0.394,
+        "3m": 0.378,
+        "6m": 0.405,
+        "1y": 0.449
+      },
+      "daily_return_std_pct": 0.449,
+      "vs_usd_pct": {
+        "1w": -1.43,
+        "1m": -4.14,
+        "3m": -5.36,
+        "6m": -7.5,
+        "1y": -6.04
+      },
+      "vs_jpy_pct": {
+        "1w": -0.88,
+        "1m": -2.8,
+        "3m": -1.09,
+        "6m": -7.19,
+        "1y": -2.92
+      }
     },
     {
       "code": "JPY",
       "name": "日本円",
       "ticker": "JPY=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 160.504,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": 0.56,
+        "1m": 1.4,
+        "3m": 4.51,
+        "6m": 0.34,
+        "1y": 3.32
+      },
+      "volatility_daily_pct": {
+        "1w": 0.355,
+        "1m": 0.276,
+        "3m": 0.343,
+        "6m": 0.451,
+        "1y": 0.473
+      },
+      "daily_return_std_pct": 0.473,
+      "vs_usd_pct": {
+        "1w": -0.56,
+        "1m": -1.4,
+        "3m": -4.51,
+        "6m": -0.34,
+        "1y": -3.32
+      },
+      "vs_jpy_pct": {
+        "1w": -0.0,
+        "1m": -0.02,
+        "3m": -0.2,
+        "6m": -0.0,
+        "1y": -0.11
+      }
     },
     {
       "code": "CNY",
       "name": "中国人民元",
       "ticker": "CNY=X",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 6.6708,
+      "latest_date": "2026-12-08",
+      "points": 260,
+      "returns_pct": {
+        "1w": 0.1,
+        "1m": -0.08,
+        "3m": -0.59,
+        "6m": -1.41,
+        "1y": -5.64
+      },
+      "volatility_daily_pct": {
+        "1w": 0.076,
+        "1m": 0.071,
+        "3m": 0.09,
+        "6m": 0.085,
+        "1y": 0.149
+      },
+      "daily_return_std_pct": 0.149,
+      "vs_usd_pct": {
+        "1w": -0.1,
+        "1m": 0.08,
+        "3m": 0.59,
+        "6m": 1.41,
+        "1y": 5.64
+      },
+      "vs_jpy_pct": {
+        "1w": 0.46,
+        "1m": 1.48,
+        "3m": 5.13,
+        "6m": 1.75,
+        "1y": 9.15
+      }
     },
     {
       "code": "USD",
       "name": "米ドル指数(DXY)",
       "ticker": "DX-Y.NYB",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null,
-      "vs_usd_pct": null,
-      "vs_jpy_pct": null
+      "latest_price": 104.735,
+      "latest_date": "2026-12-08",
+      "points": 252,
+      "returns_pct": {
+        "1w": 0.01,
+        "1m": 2.38,
+        "3m": 6.04,
+        "6m": 4.83,
+        "1y": 5.7
+      },
+      "volatility_daily_pct": {
+        "1w": 0.185,
+        "1m": 0.329,
+        "3m": 0.303,
+        "6m": 0.303,
+        "1y": 0.331
+      },
+      "daily_return_std_pct": 0.331,
+      "vs_usd_pct": {
+        "1w": 0.01,
+        "1m": 2.38,
+        "3m": 6.04,
+        "6m": 4.83,
+        "1y": 5.7
+      },
+      "vs_jpy_pct": {
+        "1w": 0.57,
+        "1m": 3.81,
+        "3m": 10.82,
+        "6m": 5.19,
+        "1y": 9.21
+      }
     }
   ],
   "risk_indicators": {
     "vix": {
       "name": "VIX恐怖指数",
       "ticker": "^VIX",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 23.26,
+      "latest_date": "2026-12-07",
+      "points": 254,
+      "returns_pct": {
+        "1w": 5.92,
+        "1m": -9.28,
+        "3m": 41.31,
+        "6m": 4.68,
+        "1y": 39.62
+      },
+      "volatility_daily_pct": {
+        "1w": 11.343,
+        "1m": 13.314,
+        "3m": 13.134,
+        "6m": 10.406,
+        "1y": 9.325
+      },
+      "daily_return_std_pct": 9.325
     },
     "us10y": {
       "name": "米10年金利",
       "ticker": "^TNX",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 5.004,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": 1.65,
+        "1m": 3.45,
+        "3m": 4.12,
+        "6m": 9.93,
+        "1y": 19.94
+      },
+      "volatility_daily_pct": {
+        "1w": 1.412,
+        "1m": 1.289,
+        "3m": 1.179,
+        "6m": 1.024,
+        "1y": 0.986
+      },
+      "daily_return_std_pct": 0.986
     },
     "hyg": {
       "name": "ハイイールド債(HYG)",
       "ticker": "HYG",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 76.16,
+      "latest_date": "2026-12-07",
+      "points": 251,
+      "returns_pct": {
+        "1w": -0.6,
+        "1m": -1.45,
+        "3m": -3.74,
+        "6m": -4.25,
+        "1y": -5.45
+      },
+      "volatility_daily_pct": {
+        "1w": 0.25,
+        "1m": 0.235,
+        "3m": 0.276,
+        "6m": 0.248,
+        "1y": 0.27
+      },
+      "daily_return_std_pct": 0.27
     },
     "dxy": {
       "name": "ドル指数",
       "ticker": "DX-Y.NYB",
-      "latest_price": null,
-      "latest_date": null,
-      "returns_pct": null
+      "latest_price": 104.735,
+      "latest_date": "2026-12-08",
+      "points": 252,
+      "returns_pct": {
+        "1w": 0.01,
+        "1m": 2.38,
+        "3m": 6.04,
+        "6m": 4.83,
+        "1y": 5.7
+      },
+      "volatility_daily_pct": {
+        "1w": 0.185,
+        "1m": 0.329,
+        "3m": 0.303,
+        "6m": 0.303,
+        "1y": 0.331
+      },
+      "daily_return_std_pct": 0.331
     }
   },
   "risk_score": {
-    "score": null,
-    "label": "算出不可",
+    "score": 51.8,
+    "label": "中立",
     "formula": "加重平均: VIX水準(反転)×30% + SPY1ヶ月騰落×25% + (HYG−LQD)1ヶ月差×20% + (SPY−ゴールド)1ヶ月差×15% + ドル指数1ヶ月変化(反転)×10%。各成分は0-100に正規化。欠損成分は残りの重みで再正規化。",
-    "components": []
+    "components": [
+      {
+        "name": "VIX水準（反転）",
+        "score": 55.8,
+        "weight": 0.3,
+        "detail": "VIX=23.26"
+      },
+      {
+        "name": "SPY 1ヶ月騰落",
+        "score": 41.9,
+        "weight": 0.25,
+        "detail": "-1.62%"
+      },
+      {
+        "name": "HYG−LQD 1ヶ月差",
+        "score": 49.4,
+        "weight": 0.2,
+        "detail": "-0.06%pt"
+      },
+      {
+        "name": "SPY−ゴールド 1ヶ月差",
+        "score": 80.7,
+        "weight": 0.15,
+        "detail": "6.13%pt"
+      },
+      {
+        "name": "ドル指数 1ヶ月変化（反転）",
+        "score": 26.2,
+        "weight": 0.1,
+        "detail": "2.38%"
+      }
+    ]
   },
   "alerts": [],
   "summary": {
@@ -321,15 +933,15 @@
     "sections": [
       {
         "title": "① 今、世界で何が起きているか",
-        "text": "主要データが不足し、全体像の断定はできません。"
+        "text": "リスクスコアは 51.8（中立）。直近1ヶ月で資産クラス上位は 日本株式(+1.4%), REIT(+0.0%), 新興国株式(-0.0%)、地域上位は 韓国(+6.2%), インド(+5.9%), 日本(+4.5%) です（価格パフォーマンス）。"
       },
       {
         "title": "② 資金が集まっている先（価格面・推定）",
-        "text": "価格面で資金の向かう先として観測されるのは データ不足 です（推定）。これはETF実測フローではなく価格パフォーマンスに基づきます。"
+        "text": "価格面で資金の向かう先として観測されるのは 日本株式(+1.4%), REIT(+0.0%), 新興国株式(-0.0%) です（推定）。これはETF実測フローではなく価格パフォーマンスに基づきます。"
       },
       {
         "title": "③ 資金が離れている先（価格面・推定）",
-        "text": "相対的に弱いのは データ不足 です（推定）。価格下落と実際の資金流出は同一ではありません。"
+        "text": "相対的に弱いのは ゴールド(-7.8%), 原油・コモディティ(-8.6%), 暗号資産(-26.5%) です（推定）。価格下落と実際の資金流出は同一ではありません。"
       },
       {
         "title": "④ 注目すべき変化・異変",
@@ -337,7 +949,7 @@
       },
       {
         "title": "⑤ 今後注目すべき市場・資産クラス",
-        "text": "地域では データ不足 の継続性、資産では上位と下位の乖離が縮小するかを確認してください。実測フロー接続後に検証精度が上がります。"
+        "text": "地域では 韓国(+6.2%), インド(+5.9%), 日本(+4.5%) の継続性、資産では上位と下位の乖離が縮小するかを確認してください。実測フロー接続後に検証精度が上がります。"
       }
     ]
   },
@@ -345,39 +957,5 @@
     "status": "not_connected",
     "message": "実測ETFフローはデータソース未接続のため未表示。価格パフォーマンスとは別物として区別しています。"
   },
-  "errors": {
-    "VT": "HTTP Error 429: Too Many Requests",
-    "SPY": "HTTP Error 429: Too Many Requests",
-    "EWJ": "HTTP Error 429: Too Many Requests",
-    "VGK": "HTTP Error 429: Too Many Requests",
-    "EEM": "HTTP Error 429: Too Many Requests",
-    "IEF": "HTTP Error 429: Too Many Requests",
-    "LQD": "HTTP Error 429: Too Many Requests",
-    "SHY": "HTTP Error 429: Too Many Requests",
-    "GLD": "HTTP Error 429: Too Many Requests",
-    "VNQ": "HTTP Error 429: Too Many Requests",
-    "USO": "HTTP Error 429: Too Many Requests",
-    "BTC-USD": "HTTP Error 429: Too Many Requests",
-    "^GSPC": "HTTP Error 429: Too Many Requests",
-    "^N225": "HTTP Error 429: Too Many Requests",
-    "000001.SS": "HTTP Error 429: Too Many Requests",
-    "FXI": "HTTP Error 429: Too Many Requests",
-    "^STOXX50E": "HTTP Error 429: Too Many Requests",
-    "^NSEI": "HTTP Error 429: Too Many Requests",
-    "^KS11": "HTTP Error 429: Too Many Requests",
-    "^TWII": "HTTP Error 429: Too Many Requests",
-    "ASEA": "HTTP Error 429: Too Many Requests",
-    "EWM": "HTTP Error 429: Too Many Requests",
-    "ILF": "HTTP Error 429: Too Many Requests",
-    "JPY=X": "HTTP Error 429: Too Many Requests",
-    "EURUSD=X": "HTTP Error 429: Too Many Requests",
-    "GBPUSD=X": "HTTP Error 429: Too Many Requests",
-    "AUDUSD=X": "HTTP Error 429: Too Many Requests",
-    "CHF=X": "HTTP Error 429: Too Many Requests",
-    "CNY=X": "HTTP Error 429: Too Many Requests",
-    "DX-Y.NYB": "HTTP Error 429: Too Many Requests",
-    "^VIX": "HTTP Error 429: Too Many Requests",
-    "^TNX": "HTTP Error 429: Too Many Requests",
-    "HYG": "HTTP Error 429: Too Many Requests"
-  }
+  "errors": {}
 }

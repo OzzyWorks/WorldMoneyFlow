@@ -57,11 +57,32 @@ EXTRA = [
     ("dxy", "ドル指数", "DX-Y.NYB"),
 ]
 
+RETRYABLE = {429, 503}
+RETRY_DELAYS = [10, 30, 60]  # seconds between retries on rate limiting
+
 def fetch_chart(symbol):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol, safe='')}?range=1y&interval=1d"
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    last_exc = None
+    for attempt in range(1 + len(RETRY_DELAYS)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            last_exc = e
+            if e.code in RETRYABLE and attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
+                continue
+            raise
+        except urllib.error.URLError as e:
+            last_exc = e
+            if attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
+                continue
+            raise
+    else:
+        raise last_exc
     result = data["chart"]["result"][0]
     ts = result.get("timestamp") or []
     closes = result["indicators"]["quote"][0].get("close") or []
@@ -118,16 +139,54 @@ def get(symbol):
 def clamp(v, lo=0, hi=100):
     return max(lo, min(hi, v))
 
+def load_previous():
+    """Previous data.json entries keyed by ticker, for fallback when a fetch fails.
+
+    Returns (by_ticker, generated_at). Empty when no usable previous file exists.
+    """
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            prev = json.load(f)
+    except Exception:
+        return {}, None
+    by_ticker = {}
+    fields = ("latest_price", "latest_date", "points", "returns_pct",
+              "volatility_daily_pct", "daily_return_std_pct")
+    for group in ("assets", "regions", "currencies"):
+        for e in prev.get(group, []) or []:
+            t = e.get("ticker")
+            if t and e.get("latest_price") is not None:
+                by_ticker[t] = {k: e.get(k) for k in fields}
+    for e in (prev.get("risk_indicators") or {}).values():
+        t = e.get("ticker")
+        if t and e.get("latest_price") is not None:
+            by_ticker[t] = {k: e.get(k) for k in fields}
+    return by_ticker, prev.get("generated_at")
+
 def main():
     errors = {}
     cache = {}
+    prev_by_ticker, prev_generated_at = load_previous()
+    fallback_tickers = []
+    stats = {"fresh": 0}
+
     def cached(symbol):
         if symbol not in cache:
             s, err = get(symbol)
-            cache[symbol] = s
-            if err:
-                errors[symbol] = err
-            time.sleep(0.3)
+            if s is not None:
+                stats["fresh"] += 1
+                cache[symbol] = s
+            elif symbol in prev_by_ticker:
+                # Keep yesterday's values instead of blanking the site.
+                cache[symbol] = prev_by_ticker[symbol]
+                fallback_tickers.append(symbol)
+                prev_day = (prev_generated_at or "")[:10]
+                errors[symbol] = f"{err} → 前回データ({prev_day})で代替"
+            else:
+                cache[symbol] = None
+                if err:
+                    errors[symbol] = err
+            time.sleep(1.0)
         return cache[symbol]
 
     assets = []
@@ -251,11 +310,20 @@ def main():
         ],
     }
 
+    # If nothing fetched fresh, keep the previous data.json untouched so the
+    # site keeps showing yesterday's real data instead of going blank.
+    # The workflow then has no diff to commit, so no empty update is pushed.
+    if stats["fresh"] == 0 and prev_by_ticker:
+        print(f"All fetches failed ({len(errors)} errors); keeping previous data.json ({prev_generated_at}), not overwriting.")
+        return 0
+
     out = {
         "service": "WORLD MONEY FLOW",
         "generated_at": datetime.now(JST).isoformat(),
         "source": "Yahoo Finance chart API (unofficial, query1.finance.yahoo.com/v8/finance/chart)",
         "source_note": "価格データのみ。実測ETF資金フローは含まれません。",
+        "fallback_tickers": fallback_tickers,
+        "previous_generated_at": prev_generated_at if fallback_tickers else None,
         "periods": list(PERIODS.keys()),
         "period_labels": {"1w": "1週間", "1m": "1ヶ月", "3m": "3ヶ月", "6m": "6ヶ月", "1y": "1年"},
         "assets": assets, "regions": regions, "currencies": currencies,
@@ -266,7 +334,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     ok = sum(1 for s in cache.values() if s is not None)
-    print(f"Wrote {OUT}: {ok}/{len(cache)} tickers OK, errors={list(errors.keys())}")
+    print(f"Wrote {OUT}: {ok}/{len(cache)} tickers OK, fresh={stats['fresh']}, fallback={len(fallback_tickers)}, errors={list(errors.keys())}")
     print(f"risk_score={score} generated_at={out['generated_at']}")
     return 0
 
