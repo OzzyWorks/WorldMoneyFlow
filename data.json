@@ -1,10 +1,41 @@
 {
   "service": "WORLD MONEY FLOW",
-  "generated_at": "2026-12-08T17:19:15.253495+09:00",
+  "generated_at": "2026-12-11T21:05:03.285535+09:00",
   "source": "Yahoo Finance chart API (unofficial, query1.finance.yahoo.com/v8/finance/chart)",
   "source_note": "価格データのみ。実測ETF資金フローは含まれません。",
-  "fallback_tickers": [],
-  "previous_generated_at": null,
+  "fallback_tickers": [
+    "VT",
+    "SPY",
+    "EWJ",
+    "VGK",
+    "EEM",
+    "IEF",
+    "LQD",
+    "SHY",
+    "GLD",
+    "VNQ",
+    "USO",
+    "BTC-USD",
+    "^N225",
+    "000001.SS",
+    "^STOXX50E",
+    "^NSEI",
+    "^KS11",
+    "^TWII",
+    "ASEA",
+    "ILF",
+    "JPY=X",
+    "EURUSD=X",
+    "GBPUSD=X",
+    "AUDUSD=X",
+    "CHF=X",
+    "CNY=X",
+    "DX-Y.NYB",
+    "^VIX",
+    "^TNX",
+    "HYG"
+  ],
+  "previous_generated_at": "2026-12-08T17:19:15.253495+09:00",
   "periods": [
     "1w",
     "1m",
@@ -303,24 +334,24 @@
       "name": "米国",
       "ticker": "^GSPC",
       "note": "",
-      "latest_price": 7222.54,
-      "latest_date": "2026-12-07",
+      "latest_price": 7046.5698,
+      "latest_date": "2026-12-10",
       "points": 251,
       "returns_pct": {
-        "1w": -1.66,
-        "1m": -1.78,
-        "3m": -5.88,
-        "6m": -2.47,
-        "1y": 5.49
+        "1w": -4.85,
+        "1m": -6.31,
+        "3m": -7.97,
+        "6m": -4.7,
+        "1y": 2.11
       },
       "volatility_daily_pct": {
-        "1w": 0.911,
-        "1m": 1.728,
-        "3m": 1.266,
-        "6m": 1.054,
-        "1y": 0.955
+        "1w": 1.332,
+        "1m": 1.746,
+        "3m": 1.309,
+        "6m": 1.065,
+        "1y": 0.972
       },
-      "daily_return_std_pct": 0.955
+      "daily_return_std_pct": 0.972
     },
     {
       "key": "jp",
@@ -927,7 +958,14 @@
       }
     ]
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "type": "異常な価格変動",
+      "target": "地域: 米国",
+      "detail": "1週間 -4.85% は過去1年の週次換算変動(±2.17%)の2σ超",
+      "period": "1w"
+    }
+  ],
   "summary": {
     "note": "以下は価格データに基づくルールベースの自動総括です。価格上昇を実測の資金流入とは断定せず、「価格面で資金の向かう先として観測される（推定）」と表現しています。実測ETFフローは未接続です。",
     "sections": [
@@ -945,7 +983,7 @@
       },
       {
         "title": "④ 注目すべき変化・異変",
-        "text": "現時点で2σ超の異常変動やVIX急騰は検知されていません。"
+        "text": "1週間 -4.85% は過去1年の週次換算変動(±2.17%)の2σ超"
       },
       {
         "title": "⑤ 今後注目すべき市場・資産クラス",
@@ -957,5 +995,36 @@
     "status": "not_connected",
     "message": "実測ETFフローはデータソース未接続のため未表示。価格パフォーマンスとは別物として区別しています。"
   },
-  "errors": {}
+  "errors": {
+    "VT": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "SPY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "EWJ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "VGK": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "EEM": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "IEF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "LQD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "SHY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "GLD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "VNQ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "USO": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "BTC-USD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^N225": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "000001.SS": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^STOXX50E": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^NSEI": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^KS11": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^TWII": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "ASEA": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "ILF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "JPY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "EURUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "GBPUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "AUDUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "CHF=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "CNY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "DX-Y.NYB": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^VIX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "^TNX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
+    "HYG": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替"
+  }
 }
