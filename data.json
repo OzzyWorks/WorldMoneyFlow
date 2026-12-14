@@ -1,6 +1,6 @@
 {
   "service": "WORLD MONEY FLOW",
-  "generated_at": "2026-12-11T21:05:03.285535+09:00",
+  "generated_at": "2026-12-14T19:37:04.988374+09:00",
   "source": "Yahoo Finance chart API (unofficial, query1.finance.yahoo.com/v8/finance/chart)",
   "source_note": "価格データのみ。実測ETF資金フローは含まれません。",
   "fallback_tickers": [
@@ -16,11 +16,11 @@
     "VNQ",
     "USO",
     "BTC-USD",
+    "^GSPC",
     "^N225",
     "000001.SS",
     "^STOXX50E",
     "^NSEI",
-    "^KS11",
     "^TWII",
     "ASEA",
     "ILF",
@@ -35,7 +35,7 @@
     "^TNX",
     "HYG"
   ],
-  "previous_generated_at": "2026-12-08T17:19:15.253495+09:00",
+  "previous_generated_at": "2026-12-11T21:05:03.285535+09:00",
   "periods": [
     "1w",
     "1m",
@@ -454,24 +454,24 @@
       "name": "韓国",
       "ticker": "^KS11",
       "note": "",
-      "latest_price": 5328.4102,
-      "latest_date": "2026-12-08",
-      "points": 245,
+      "latest_price": 5131.2402,
+      "latest_date": "2026-12-14",
+      "points": 244,
       "returns_pct": {
-        "1w": 0.83,
-        "1m": 6.17,
-        "3m": -20.32,
-        "6m": -34.71,
-        "1y": 28.25
+        "1w": -1.77,
+        "1m": -3.01,
+        "3m": -27.05,
+        "6m": -33.91,
+        "1y": 25.44
       },
       "volatility_daily_pct": {
-        "1w": 3.184,
-        "1m": 3.648,
-        "3m": 3.198,
-        "6m": 4.108,
-        "1y": 3.689
+        "1w": 3.103,
+        "1m": 3.717,
+        "3m": 3.21,
+        "6m": 3.988,
+        "1y": 3.713
       },
-      "daily_return_std_pct": 3.689
+      "daily_return_std_pct": 3.713
     },
     {
       "key": "tw",
@@ -971,7 +971,7 @@
     "sections": [
       {
         "title": "① 今、世界で何が起きているか",
-        "text": "リスクスコアは 51.8（中立）。直近1ヶ月で資産クラス上位は 日本株式(+1.4%), REIT(+0.0%), 新興国株式(-0.0%)、地域上位は 韓国(+6.2%), インド(+5.9%), 日本(+4.5%) です（価格パフォーマンス）。"
+        "text": "リスクスコアは 51.8（中立）。直近1ヶ月で資産クラス上位は 日本株式(+1.4%), REIT(+0.0%), 新興国株式(-0.0%)、地域上位は インド(+5.9%), 日本(+4.5%), その他新興国(-0.0%) です（価格パフォーマンス）。"
       },
       {
         "title": "② 資金が集まっている先（価格面・推定）",
@@ -987,7 +987,7 @@
       },
       {
         "title": "⑤ 今後注目すべき市場・資産クラス",
-        "text": "地域では 韓国(+6.2%), インド(+5.9%), 日本(+4.5%) の継続性、資産では上位と下位の乖離が縮小するかを確認してください。実測フロー接続後に検証精度が上がります。"
+        "text": "地域では インド(+5.9%), 日本(+4.5%), その他新興国(-0.0%) の継続性、資産では上位と下位の乖離が縮小するかを確認してください。実測フロー接続後に検証精度が上がります。"
       }
     ]
   },
@@ -996,35 +996,35 @@
     "message": "実測ETFフローはデータソース未接続のため未表示。価格パフォーマンスとは別物として区別しています。"
   },
   "errors": {
-    "VT": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "SPY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "EWJ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "VGK": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "EEM": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "IEF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "LQD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "SHY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "GLD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "VNQ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "USO": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "BTC-USD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^N225": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "000001.SS": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^STOXX50E": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^NSEI": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^KS11": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^TWII": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "ASEA": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "ILF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "JPY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "EURUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "GBPUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "AUDUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "CHF=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "CNY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "DX-Y.NYB": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^VIX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "^TNX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替",
-    "HYG": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-08)で代替"
+    "VT": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "SPY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "EWJ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "VGK": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "EEM": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "IEF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "LQD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "SHY": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "GLD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "VNQ": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "USO": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "BTC-USD": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^GSPC": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^N225": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "000001.SS": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^STOXX50E": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^NSEI": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^TWII": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "ASEA": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "ILF": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "JPY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "EURUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "GBPUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "AUDUSD=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "CHF=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "CNY=X": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "DX-Y.NYB": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^VIX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "^TNX": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替",
+    "HYG": "HTTP Error 429: Too Many Requests → 前回データ(2026-12-11)で代替"
   }
 }
